@@ -41,7 +41,7 @@ window.PLACES = {
   guitang:   [115.76, 29.11, 'root', true,  'Guitang', '桂堂', 'Where 李軿 remained, 4–5 km from Modao. || 李軿所居，距磨刀四五公里。', ['桂堂', '桂塘', 'Guitang']],
   jianchang: [115.81, 29.02, 'root', false, 'Jianchang (Yongxiu)', '建昌（永修）', 'Old county of the Modaoli homeland, now Yongxiu, Jiangxi. || 磨刀李故里所属之旧县，今江西永修。', ['建昌', '永修', 'Jianchang', 'Yongxiu']],
   wuning:    [115.10, 29.26, 'root', false, 'Wuning', '武宁', '李辂 moved here (樱田); 李璠 left from here for Jiayu. || 李辂迁武宁樱田；李璠由此迁嘉鱼。', ['武宁', '樱田', 'Wuning']],
-  ruichang:  [115.68, 29.68, 'root', false, 'Ruichang', '瑞昌', 'Destination of 李轩 in Modaoli summaries. || 磨刀材料摘要记李轩迁瑞昌。', ['瑞昌', 'Ruichang']],
+  ruichang:  [115.68, 29.68, 'root', false, 'Ruichang', '瑞昌', 'Where 李轩 moved, at 清湓, per the 1879 branch-division record (“长曰轩，徙瑞昌之清湓”). || 据《分庄图引》（1879），李轩迁瑞昌清湓（“长曰轩，徙瑞昌之清湓”）。', ['瑞昌', 'Ruichang']],
   yining:    [114.55, 29.03, 'root', false, 'Yining (Xiushui)', '义宁（修水）', 'Old name of Xiushui; one of the branches in the 1904 Baling genealogy. || 修水旧称；巴陵族谱所列诸支之一。', ['义宁', '修水', 'Yining']],
   nancheng:  [116.04, 29.45, 'root', false, 'Nankang', '南康', 'Nankang (南康), the prefecture whose 建昌 county held Modao; its seat was at 星子 (today Lushan city). The 李辕 inscription says 李衜’s family came to “南康建邑之地”. The 2025 chart writes 南城 here, probably a slip for 南康: 南城 county lies about 200 km to the south. || 南康，辖建昌县（磨刀所在）；治星子（今庐山市）。李辕墓志称李衜一家“来南康建邑之地”。2025年谱图此处作“南城”，当为“南康”之误：南城县远在其南约二百公里。', ['南康', 'Nankang', '南城', 'Nancheng']],
   fengcheng: [115.77, 28.16, 'kin',  false, 'Fengcheng', '丰城', 'Origin (湖茫) of the separate 响山, 王禾里 and 马王洞 Li of Linxiang. || 临湘响山、王禾里、马王洞诸李氏之源（湖茫）。', ['丰城', '湖茫', 'Fengcheng']],
