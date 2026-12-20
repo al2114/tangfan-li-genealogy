@@ -1,0 +1,111 @@
+/* Family tree · 家族树 */
+.ft-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.ft-search{position:relative;flex:1 1 260px;min-width:220px}
+.ft-search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;color:var(--ink)}
+.ft-results{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:20;max-height:340px;overflow:auto;display:none}
+.ft-results.open{display:block}
+.ft-results button{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;background:transparent;padding:10px 14px;text-align:left;cursor:pointer;color:var(--ink)}
+.ft-results button:hover,.ft-results button.active{background:var(--soft)}
+.ft-results b{font-family:Georgia,"Songti SC",serif;color:var(--navy)}
+.ft-results small{color:var(--muted);white-space:nowrap}
+.ft-results .empty{padding:12px 14px;color:var(--muted)}
+.ft-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;cursor:pointer;color:var(--navy);font-weight:750;font-size:.9rem}
+.ft-btn:hover{border-color:var(--teal)}
+.ft-btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.ft-zoom{display:flex;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+.ft-zoom button{border:0;background:transparent;width:38px;height:38px;font-size:1.15rem;cursor:pointer;color:var(--navy)}
+.ft-zoom button+button{border-left:1px solid var(--line)}
+.ft-rooms{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.ft-room{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;cursor:pointer;color:var(--ink);font-size:.9rem}
+.ft-room small{color:var(--muted);margin-left:5px}
+.ft-room.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ft-room.active small{color:#c9d7dc}
+.ft-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.ft-canvas-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 5px 20px rgba(23,37,50,.045)}
+.ft-cols{overflow:hidden;border-bottom:1px solid var(--line);background:#fbfaf6}
+.ft-cols svg,.ft-canvas svg{display:block}
+.ft-canvas{overflow:auto;max-height:72vh;min-height:320px;cursor:grab;overscroll-behavior:contain;background:
+  radial-gradient(circle,rgba(25,56,77,.07) 1px,transparent 1.2px) 0 0/22px 22px}
+.ft-canvas.dragging{cursor:grabbing;user-select:none}
+.ft-node{cursor:pointer}
+.ft-node rect.box{fill:#fff;stroke:#c9d4d3;stroke-width:1.2;transition:stroke .15s}
+.ft-node:hover rect.box{stroke:var(--teal)}
+.ft-node:focus{outline:none}
+.ft-node:focus-visible rect.box{stroke:var(--red);stroke-width:2.4}
+.ft-node.on-path rect.box{stroke:var(--gold);stroke-width:2.2;fill:#fff8ec}
+.ft-node.selected rect.box{stroke:var(--navy);stroke-width:2.6;fill:#eef4f3}
+.ft-node.me rect.box{fill:#d7e9e5;stroke:var(--teal);stroke-width:2.2}
+.ft-node.match rect.box{stroke:var(--red);stroke-width:2.2}
+.ft-node .nm{font:700 15px Georgia,"Songti SC","Noto Serif CJK SC",serif;fill:var(--navy)}
+.ft-node .al{font-size:10.5px;fill:var(--muted)}
+.ft-node .uc{font:800 10px sans-serif;fill:#fff}
+.ft-node .uc-dot{fill:var(--gold)}
+.ft-toggle{cursor:pointer}
+.ft-toggle circle{fill:#fff;stroke:var(--teal);stroke-width:1.4}
+.ft-toggle text{font:800 10px sans-serif;fill:var(--teal)}
+.ft-toggle:hover circle{fill:var(--teal)}.ft-toggle:hover text{fill:#fff}
+.ft-unknown circle{fill:#f1efe8;stroke:#b9b5a8;stroke-dasharray:2 2}
+.ft-unknown text{font:800 11px sans-serif;fill:#8a8577}
+.ft-edge{fill:none;stroke:#7d8f99;stroke-width:1.5}
+.ft-edge.family{stroke:var(--teal);stroke-width:2.2}
+.ft-edge.history{stroke:var(--navy);stroke-width:2.2}
+.ft-edge.clan{stroke:var(--gold);stroke-dasharray:8 4 2 4}
+.ft-edge.join{stroke:var(--red);stroke-dasharray:1 5;stroke-linecap:round;stroke-width:2.4}
+.ft-edge.stack{stroke-dasharray:6 4}
+.ft-edge.gap{stroke-dasharray:1 5;stroke-linecap:round;stroke-width:2.2}
+.ft-edge.page{stroke:var(--gold);stroke-dasharray:1 5;stroke-linecap:round;stroke-width:2.4}
+.ft-edge.note{stroke:var(--gold);stroke-dasharray:8 4 2 4}
+.ft-edge.on-path{stroke:var(--gold);stroke-width:3.2}
+.ft-xlink{cursor:pointer}
+.ft-xlink rect{fill:#fff7e8;stroke:#e0c596}
+.ft-xlink text{font-size:11.5px;fill:#8a5a12;font-weight:700}
+.ft-band text{font:800 12px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;fill:var(--red)}
+.ft-band line{stroke:var(--line)}
+.ft-col-head text.g{font:800 11px Inter,system-ui,sans-serif;fill:var(--muted);letter-spacing:.06em}
+.ft-col-head text.c{font:700 17px Georgia,"Songti SC",serif;fill:var(--navy)}
+.ft-col-head .me-col{fill:#d7e9e5}
+.ft-legend{display:flex;gap:16px;flex-wrap:wrap;padding:11px 14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);background:#fbfaf6}
+.ft-legend>span{display:inline-flex;align-items:center;gap:7px}
+.ft-legend svg{flex:none}
+.ft-detail{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:sticky;top:78px;max-height:calc(100vh - 100px);overflow:auto;box-shadow:0 5px 20px rgba(23,37,50,.045)}
+.ft-detail .head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.ft-detail .gchar{flex:none;width:58px;height:58px;border-radius:16px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 2rem Georgia,"Songti SC",serif}
+.ft-detail .gchar.none{background:#e8eeec;color:var(--muted);font-size:1.1rem}
+.ft-detail h3{margin:0;font:700 1.6rem/1.15 Georgia,"Songti SC",serif;color:var(--navy)}
+.ft-detail .alias{color:var(--muted);font-size:.92rem}
+.ft-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.ft-chip{font-size:.74rem;font-weight:800;border-radius:99px;padding:4px 9px;background:var(--soft);color:var(--teal)}
+.ft-chip.warn{background:#fff1dc;color:#8a5a12}
+.ft-chip.me{background:var(--teal);color:#fff}
+.ft-detail .note{background:#fff7e8;border:1px solid #e6cca2;border-radius:12px;padding:10px 12px;font-size:.88rem;color:#5d4a2c;margin:0 0 12px}
+.ft-detail dl{margin:0}
+.ft-detail dt{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--red);margin:14px 0 6px}
+.ft-detail dd{margin:0}
+.ft-detail .why{font-size:.82rem;color:var(--muted);margin-top:5px;line-height:1.5}
+.ft-people{display:flex;gap:6px;flex-wrap:wrap}
+.ft-person{border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;font-family:Georgia,"Songti SC",serif;color:var(--navy);font-size:.95rem}
+.ft-person:hover{border-color:var(--teal)}
+.ft-person small{font-family:Inter,system-ui,sans-serif;color:var(--muted);font-size:.72rem;margin-left:4px}
+.ft-path{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.9rem}
+.ft-path button{border:0;background:transparent;padding:2px 3px;cursor:pointer;color:var(--teal);font-family:Georgia,"Songti SC",serif;font-size:.95rem}
+.ft-path button:hover{text-decoration:underline}
+.ft-path .sep{color:#b8c3c5;font-size:.75rem}
+.ft-path .sep.weak{color:var(--gold)}
+.ft-path b{font-family:Georgia,"Songti SC",serif;color:var(--navy)}
+.ft-source{margin-top:18px;width:100%;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:12px;padding:10px;font-weight:800;cursor:pointer}
+.ft-source:hover{background:var(--teal);color:#fff}
+.ft-empty{color:var(--muted)}
+.ft-stats{color:var(--muted);font-size:.86rem;margin:-4px 0 12px}
+@media(max-width:1000px){.ft-layout{grid-template-columns:1fr}.ft-detail{position:static;max-height:none}}
+@media(max-width:620px){.ft-canvas{max-height:64vh}.ft-toolbar .ft-btn{flex:1 1 auto}}
+
+.ft-node.ghost rect.box{fill:#f4f2ec;stroke:#a9a596;stroke-dasharray:4 3}
+.ft-node.ghost .nm{fill:var(--muted)}
+.ft-node.ghost.on-path rect.box{stroke:var(--gold);fill:#fff8ec}
+
+.ft-edge.tentative{stroke:var(--teal);stroke-dasharray:1 6;stroke-linecap:round;stroke-width:2.4;opacity:.85}
+.ft-tentative circle{fill:#fff;stroke:var(--teal);stroke-dasharray:none}
+.ft-tentative text{fill:var(--teal)}
+
+.ft-count-note{margin:-2px 0 14px;padding:10px 14px;border-left:3px solid var(--gold);background:#fbf6ea;border-radius:0 10px 10px 0;font-size:.86rem;line-height:1.55;color:var(--ink,#25313f)}
+.ft-count-note b{color:var(--navy)}
