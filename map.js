@@ -54,9 +54,13 @@
   const box = (b) => { const [x1, y1] = proj(b[0], b[3]), [x2, y2] = proj(b[2], b[1]); return [x1, y1, x2 - x1, y2 - y1]; };
   const around = (lon, lat, w) => [lon - w / 2, lat - w * 0.33, lon + w / 2, lat + w * 0.33];
   const inside = (b, lon, lat) => lon > b[0] && lon < b[2] && lat > b[1] && lat < b[3];
+  // Markers grow as you zoom in (gently, and capped so they don't swamp the map); labels grow less.
+  const REGION_W = box(VIEWS.region)[2], MARK_MAX = 2.2;
+  const markScale = w => Math.min(MARK_MAX, Math.max(1, Math.pow(REGION_W / w, 0.35)));
 
   function layers(vb, opts) {
     const k = vb[2] / (opts.px || 800); // map units per pixel
+    const z = opts.mini ? 1 : markScale(vb[2]), km = k * z, kt = k * Math.sqrt(z); // marker and text units
     const close = vb[2] < 260;
     let s = `<use href="#mBase"/>${close ? '<use href="#mCounties"/>' : ''}`;
     const u = k; // map units per pixel (the loop below reuses k for the route key)
@@ -64,7 +68,7 @@
       const at = st => (typeof st === 'string' ? proj(P[st][0], P[st][1]) : proj(st.ll[0], st.ll[1]));
       const d = r.stops.map((st, i) => { const [x, y] = at(st); return (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); }).join('');
       s += `<path class="m-route ${k}" d="${d}"${close ? '' : ` marker-end="url(#mArrow-${k})"`}/>`;
-      for (const st of r.stops) if (typeof st !== 'string') { const [x, y] = at(st); s += `<g class="m-way ${k}"><title>${esc(T(st.title))}</title><circle cx="${x}" cy="${y}" r="${6 * u}" style="stroke-width:${1.6 * u}px"/><text x="${x + 9 * u}" y="${y + 4 * u}" style="font-size:${11 * u}px;stroke-width:${3 * u}px">${esc(T(st.label))}</text></g>`; }
+      for (const st of r.stops) if (typeof st !== 'string') { const [x, y] = at(st); s += `<g class="m-way ${k}"><title>${esc(T(st.title))}</title><circle cx="${x}" cy="${y}" r="${6 * km}" style="stroke-width:${1.6 * km}px"/><text x="${x + 6 * km + 3 * kt}" y="${y + 4 * kt}" style="font-size:${11 * kt}px;stroke-width:${3 * kt}px">${esc(T(st.label))}</text></g>`; }
     }
     if (!opts.mini) s += provLabels.map(p => { const [x, y] = proj(p.c[0], p.c[1]); return `<text class="m-provlabel" x="${x}" y="${y}" style="font-size:${11 * k}px">${esc(L() === 'zh' ? p.n : (PROV_EN[p.n] || p.n))}</text>`; }).join('');
     for (const [key, p] of Object.entries(P)) {
@@ -72,12 +76,12 @@
       if (opts.cats && !opts.cats.has(p[2])) continue;
       const [x, y] = proj(p[0], p[1]);
       const on = key === opts.focus || key === opts.only;
-      const r = (on ? 7 : 5) * k;
+      const r = (on ? 7 : 5) * km;
       s += `<g class="m-pt ${p[2]}${on ? ' on' : ''}" data-key="${key}" tabindex="${opts.mini ? -1 : 0}" role="${opts.mini ? 'presentation' : 'button'}" aria-label="${esc(p[4] + ' ' + p[5])}">`
         + (p[3] ? `<circle class="m-approx" cx="${x}" cy="${y}" r="${r * 2.1}"/>` : '')
-        + `<circle cx="${x}" cy="${y}" r="${r}" style="stroke-width:${1.6 * k}px"/>`;
+        + `<circle cx="${x}" cy="${y}" r="${r}" style="stroke-width:${1.6 * km}px"/>`;
       const showLabel = opts.only ? true : (on || (close ? inside(opts.view, p[0], p[1]) : ['tangfan', 'modao', 'changan', 'jiayu', 'pingjiang', 'baling', 'chibi', 'wuning', 'bailuo'].includes(key)));
-      if (showLabel) s += `<text class="m-label" x="${x + r * 1.5}" y="${y + 4 * k}" style="font-size:${(opts.mini ? 13 : 12) * k}px;stroke-width:${3 * k}px">${esc(L() === 'zh' ? p[5] : p[4])}${p[3] ? ' ~' : ''}</text>`;
+      if (showLabel) s += `<text class="m-label" x="${x + r + 3 * kt}" y="${y + 4 * kt}" style="font-size:${(opts.mini ? 13 : 12) * kt}px;stroke-width:${3 * kt}px">${esc(L() === 'zh' ? p[5] : p[4])}${p[3] ? ' ~' : ''}</text>`;
       s += '</g>';
     }
     return s;
