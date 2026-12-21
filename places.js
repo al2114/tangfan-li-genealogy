@@ -19,7 +19,7 @@ window.PLACES = {
   xiangshan: [113.40, 29.33, 'kin',  true,  'Xiangshan & Tingfan', '响山 · 汀畈', 'Villages of the Fengcheng-origin 响山 Li in 忠防镇; a separate lineage. || 忠防镇响山、汀畈，丰城湖茫李氏所居，另为一族。', ['响山', '汀畈', 'Xiangshan', 'Tingfan']],
   mawangdong:[113.34, 29.42, 'kin',  true,  'Mawangdong', '马王洞', 'Settlement of 隆四, Fengcheng-origin Li, in today’s 詹桥镇. || 丰城湖茫李隆四定居处，今属詹桥镇。', ['马王洞', 'Mawangdong']],
   baling:    [113.13, 29.37, 'kin',  false, 'Baling (Yueyang)', '巴陵（岳阳）', 'Prefectural seat of Yuezhou; the Baling Li genealogy traces 李軿’s descendants here. || 岳州府治；巴陵李氏族谱记李軿后裔迁此。', ['巴陵', '岳阳', '岳州', 'Baling', 'Yueyang', 'Yuezhou']],
-  yuetian:   [113.66, 29.12, 'kin',  true,  'Yuetian', '月田', '李纲 (伯禄) of the 李軿 line settled at 梧桐塝 here in the late Southern Song. || 南宋末李軿一支李纲（伯禄）迁居月田梧桐塝。', ['月田', 'Yuetian']],
+  yuetian:   [113.66, 29.12, 'kin',  true,  'Yuetian', '月田', '李纲 (伯禄) of the 李軿 line settled at 梧桐塝 here in the late Southern Song. The branch’s Li ancestral hall is at the 黄岸 market; it published a seventh genealogy revision in 2016. Hall name 陇西堂, as at Tangfan. || 南宋末李軿一支李纲（伯禄）迁居月田梧桐塝。其李氏宗祠在黄岸市，2016年修成七修族谱。堂号陇西堂，与汤畈同。', ['月田', 'Yuetian']],
   chenglingji:[113.15,29.48, 'event',false, 'Chenglingji', '城陵矶', 'Customs port of Yuezhou, opened in 1899. || 1899年岳州开埠设关于此。', ['城陵矶', 'Chenglingji']],
   xinqiang:  [113.33, 29.18, 'event',true,  'Xinqiang River', '新墙河', 'Front line of the Battles of Changsha, 1939–1942. || 1939—1942年长沙会战前线。', ['新墙河', 'Xinqiang']],
   pingjiang: [113.58, 28.70, 'kin',  false, 'Pingjiang', '平江', '泰陵公 brought the 李辂 line here c. 936–937; 李軿’s descendants also passed through (长庆乡). || 约936—937年泰陵公率李辂一支迁此；李軿后裔亦经此（长庆乡）。', ['平江', 'Pingjiang']],
