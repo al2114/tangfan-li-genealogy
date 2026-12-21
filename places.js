@@ -9,7 +9,7 @@
   Village positions marked approximate (~) are placed within the right township, not surveyed.
 */
 window.PLACES = {
-  tangfan:   [113.62, 29.50, 'home', true,  'Tangfan', '汤畈', 'The family’s home village; formerly in 乘风乡, now part of 聂市镇. || 本族所居之村；原属乘风乡，今属聂市镇。', ['汤畈', 'Tangfan']],
+  tangfan:   [113.62, 29.50, 'home', true,  'Tangfan', '汤畈', 'The family’s home village; formerly in 乘风乡, now part of 聂市镇. Hall name 陇西堂. || 本族所居之村；原属乘风乡，今属聂市镇。堂号陇西堂。', ['汤畈', 'Tangfan']],
   malong:    [113.58, 29.54, 'home', true,  'Malong', '马龙', 'Neighbouring village of Tangfan in former 乘风乡; the chart sends 李辕 here. || 汤畈邻村，原属乘风乡；谱图记李辕迁此。', ['马龙', 'Malong']],
   nieshi:    [113.69, 29.46, 'home', false, 'Nieshi', '聂市', 'Tea town; since 2015 the township that includes Tangfan and Malong. || 茶市古镇；2015年起汤畈、马龙所属之镇。', ['聂市', 'Nieshi']],
   linxiang:  [113.45, 29.48, 'home', false, 'Linxiang', '临湘', 'County (now city) that includes Tangfan. || 汤畈所属之县（今临湘市）。', ['临湘', 'Linxiang']],
