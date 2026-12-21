@@ -167,7 +167,7 @@
     root = root || document.querySelector('main'); if (!root) return;
     annotateCites(root);
     if (root.closest && root.closest(SKIP)) return;
-    wrapText(root, placeRe, txt => { const sp = document.createElement('span'); sp.className = 'geo-link'; sp.dataset.place = aliasKey.get(txt) || aliasKey.get(txt.replace(/李$/, '')); sp.textContent = txt; return sp; }, 'button,select,.ft-rooms,.branch-nav');
+    wrapText(root, placeRe, txt => { const sp = document.createElement('span'); sp.className = 'geo-link'; sp.dataset.place = aliasKey.get(txt) || aliasKey.get(txt.replace(/李$/, '')); sp.textContent = txt; return sp; }, 'button,select,.ft-rooms,.branch-nav,.mt-kind');
     wrapText(root, cjkRe, txt => { const sp = document.createElement('span'); sp.className = 'zh-term'; sp.textContent = txt; return sp; });
   }
   window.annotatePlaces = annotate;
