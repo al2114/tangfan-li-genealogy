@@ -164,7 +164,9 @@
     }
   }
   function annotate(root) {
-    root = root || document.querySelector('main'); if (!root || root.closest && root.closest(SKIP)) return;
+    root = root || document.querySelector('main'); if (!root) return;
+    annotateCites(root);
+    if (root.closest && root.closest(SKIP)) return;
     wrapText(root, placeRe, txt => { const sp = document.createElement('span'); sp.className = 'geo-link'; sp.dataset.place = aliasKey.get(txt) || aliasKey.get(txt.replace(/李$/, '')); sp.textContent = txt; return sp; }, 'button,select,.ft-rooms,.branch-nav');
     wrapText(root, cjkRe, txt => { const sp = document.createElement('span'); sp.className = 'zh-term'; sp.textContent = txt; return sp; });
   }
@@ -176,6 +178,94 @@
     clearTimeout(timer);
     timer = setTimeout(() => { busy = true; for (const el of queued) if (el.isConnected) annotate(el); queued.clear(); mo.takeRecords(); busy = false; }, 60);
   });
+
+  /* ---------- citation markers: link each source ID (C2, HL1 …) to a hover card ---------- */
+  const SRC = () => (typeof sources !== 'undefined' ? sources : []);
+  let citeRe = null, srcById = null;
+  function citeIndex() {
+    if (!srcById) {
+      srcById = new Map(SRC().map(x => [x[0], x]));
+      const ids = [...srcById.keys()].sort((a, b) => b.length - a.length);
+      citeRe = ids.length ? new RegExp(`(?<![A-Za-z0-9])(?:${ids.join('|')})(?![A-Za-z0-9])`, 'g') : null;
+    }
+    return citeRe;
+  }
+  const CITE_SKIP = 'script,style,svg,textarea,input,select,option,button,a,.cite,#sourceList,.modal,code,pre';
+  function annotateCites(root) {
+    const re = citeIndex(); if (!re) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (!n.parentElement || n.parentElement.closest(CITE_SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const n of nodes) {
+      const s = n.nodeValue; re.lastIndex = 0; if (!re.test(s)) continue;
+      re.lastIndex = 0; const frag = document.createDocumentFragment(); let last = 0, m;
+      while ((m = re.exec(s))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+        const x = srcById.get(m[0]), a = document.createElement('a');
+        a.className = 'cite'; a.dataset.cite = m[0]; a.textContent = m[0];
+        a.href = x[3] || `#src-${m[0]}`; if (x[3]) { a.target = '_blank'; a.rel = 'noopener'; }
+        frag.appendChild(a); last = m.index + m[0].length;
+      }
+      if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    }
+    // links already written as “[M1] …” get the same card
+    root.querySelectorAll && root.querySelectorAll('a:not([data-cite])').forEach(a => {
+      const id = (a.textContent.match(/^\s*\[([A-Z]{1,3}\d{1,2})\]/) || [])[1];
+      if (id && srcById.has(id)) a.dataset.cite = id;
+    });
+  }
+
+  const ctip = document.createElement('div');
+  ctip.id = 'citeTip'; ctip.setAttribute('role', 'dialog'); ctip.hidden = true;
+  document.body.appendChild(ctip);
+  let ctFor = null, ctShowT = null, ctHideT = null, lastPointer = 'mouse';
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  function showCite(el) {
+    clearTimeout(ctHideT);
+    const x = srcById && srcById.get(el.dataset.cite); if (!x) return;
+    ctFor = el;
+    const url = x[3];
+    ctip.innerHTML = `<div class="ct-head"><span class="ct-id">${esc(x[0])}</span>${url ? `<span class="ct-host">${esc(host(url))}</span>` : ''}</div>`
+      + `<b class="ct-title">${esc(T(x[1]))}</b><p class="ct-desc">${esc(T(x[2]))}</p>`
+      + `<div class="ct-links">${url ? `<a class="ct-open" href="${esc(url)}" target="_blank" rel="noopener">${esc(T({ en: 'Open source ↗', zh: '打开来源 ↗' }))}</a>` : ''}`
+      + `<a class="ct-list" href="#src-${esc(x[0])}" data-jump="${esc(x[0])}">${esc(T({ en: 'In the source list', zh: '在来源列表中查看' }))}</a></div>`;
+    ctip.hidden = false;
+    const r = el.getBoundingClientRect(), tw = ctip.offsetWidth, th = ctip.offsetHeight;
+    const x0 = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), innerWidth - tw - 8);
+    let y = r.bottom + 6; if (y + th > innerHeight - 8) y = r.top - th - 6;
+    ctip.style.left = x0 + 'px'; ctip.style.top = Math.max(8, y) + 'px';
+  }
+  function hideCite() { clearTimeout(ctShowT); clearTimeout(ctHideT); ctip.hidden = true; ctFor = null; }
+  const laterHide = () => { clearTimeout(ctShowT); clearTimeout(ctHideT); ctHideT = setTimeout(hideCite, 280); };
+  document.addEventListener('pointerdown', e => { lastPointer = e.pointerType || 'mouse'; if (!ctip.hidden && !ctip.contains(e.target) && !(e.target.closest && e.target.closest('[data-cite]'))) hideCite(); }, true);
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest && e.target.closest('[data-cite]');
+    if (el) { if (Date.now() < quietUntil) return; clearTimeout(ctHideT); if (el !== ctFor) { clearTimeout(ctShowT); ctShowT = setTimeout(() => showCite(el), ctip.hidden ? 120 : 0); } return; }
+    if (ctip.contains(e.target)) { clearTimeout(ctHideT); return; }
+    if (ctFor || !ctip.hidden) laterHide(); else clearTimeout(ctShowT);
+  });
+  document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-cite]'); if (el) showCite(el); else if (!ctip.contains(e.target)) hideCite(); });
+  document.addEventListener('click', e => {
+    const jump = e.target.closest && e.target.closest('[data-jump]');
+    if (jump) {
+      e.preventDefault(); hideCite();
+      const d = document.getElementById('src-' + jump.dataset.jump); if (!d) return;
+      d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      d.classList.remove('src-flash'); void d.offsetWidth; d.classList.add('src-flash');
+      return;
+    }
+    const el = e.target.closest && e.target.closest('a.cite');
+    // on touch, the first tap shows the card; the link inside it (or a second tap) opens the source
+    if (el && lastPointer === 'touch' && ctFor !== el) { e.preventDefault(); showCite(el); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideCite(); });
+  const hideIfIdle = () => { if (!ctip.hidden && !ctip.matches(':hover')) hideCite(); };
+  document.addEventListener('scroll', e => { if (!ctip.contains(e.target)) hideIfIdle(); }, { passive: true, capture: true });
+  window.addEventListener('resize', hideCite);
+  window.addEventListener('blur', hideCite);
+  window.addEventListener('langchange', hideCite);
 
   /* ---------- hover tip ---------- */
   const tip = document.createElement('div');

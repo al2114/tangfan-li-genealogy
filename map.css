@@ -79,3 +79,19 @@ html[lang="en"] .zh-term:hover{background:rgba(189,125,37,.14);border-radius:3px
 
 .m-way circle{fill:#fff;stroke:var(--gold);stroke-dasharray:2 2}
 .m-way text{fill:#7a5a1e;font-weight:700;font-style:italic;paint-order:stroke;stroke:#fff}
+
+/* citation markers and their source card */
+a.cite{color:var(--teal);font-weight:700;text-decoration:underline dotted;text-underline-offset:2px;white-space:nowrap;cursor:pointer}
+a.cite:hover,a.cite:focus-visible{text-decoration-style:solid;color:var(--navy)}
+#citeTip{position:fixed;z-index:210;width:min(340px,calc(100vw - 16px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:11px 14px 12px;font-size:.86rem;line-height:1.45;text-align:left}
+#citeTip[hidden]{display:none!important}
+#citeTip .ct-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+#citeTip .ct-id{font-weight:800;font-size:.75rem;color:#fff;background:var(--teal);border-radius:6px;padding:1px 7px;letter-spacing:.02em}
+#citeTip .ct-host{color:var(--muted);font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#citeTip .ct-title{display:block;color:var(--navy);font-family:Georgia,"Songti SC",serif;font-size:.95rem;line-height:1.35}
+#citeTip .ct-desc{margin:5px 0 9px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+#citeTip .ct-links{display:flex;flex-wrap:wrap;gap:6px 14px;border-top:1px solid var(--line);padding-top:8px}
+#citeTip .ct-links a{color:var(--teal);font-weight:800;text-decoration:none}
+#citeTip .ct-links a:hover{text-decoration:underline}
+#sourceList details.src-flash{animation:srcFlash 1.8s ease-out}
+@keyframes srcFlash{0%,35%{box-shadow:0 0 0 3px var(--teal)}100%{box-shadow:0 0 0 3px transparent}}
