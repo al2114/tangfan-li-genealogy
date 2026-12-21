@@ -114,9 +114,22 @@
   function focusPlace(key, opts = {}) {
     const p = P[key]; if (!p) return;
     state.focus = key;
-    if (inside(VIEWS.linxiang, p[0], p[1])) { state.view = 'linxiang'; state.vb = VIEWS.linxiang; }
-    else if (inside(VIEWS.jiangxi, p[0], p[1])) { state.view = 'jiangxi'; state.vb = VIEWS.jiangxi; }
-    else { state.view = 'region'; state.vb = VIEWS.region; }
+    // Keep the current zoom: if the place is already in view, leave the view alone; a place name
+    // selected elsewhere on the page jumps to the area view around it; from the map's own list,
+    // recentre on the place at the current zoom.
+    const b = state.vb, w = b[2] - b[0], h = b[3] - b[1], svg = $('mapSvg');
+    const dot = svg && svg.querySelector(`.m-pt[data-key="${key}"] circle:not(.m-approx)`);
+    let inView = false;
+    if (dot) { const r = dot.getBoundingClientRect(), sr = svg.getBoundingClientRect(); inView = r.width > 0 && r.left >= sr.left + 6 && r.right <= sr.right - 6 && r.top >= sr.top + 6 && r.bottom <= sr.bottom - 6; }
+    if (inView) { /* keep the view */ }
+    else if (opts.scroll) {
+      if (inside(VIEWS.linxiang, p[0], p[1])) { state.view = 'linxiang'; state.vb = VIEWS.linxiang; }
+      else if (inside(VIEWS.jiangxi, p[0], p[1])) { state.view = 'jiangxi'; state.vb = VIEWS.jiangxi; }
+      else { state.view = 'region'; state.vb = VIEWS.region; }
+    } else {
+      state.vb = clampVb([p[0] - w / 2, p[1] - h / 2, p[0] + w / 2, p[1] + h / 2]);
+      state.view = Object.keys(VIEWS).find(k => VIEWS[k] === state.vb) || null;
+    }
     drawMap(); info(key); list();
     if (opts.scroll) $('map').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
